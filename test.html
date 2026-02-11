@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet Tracker API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        .response {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.disconnected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .log {
+            background: #2d3436;
+            color: #00ff00;
+            padding: 10px;
+            border-radius: 5px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 2px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚚 Fleet Tracker - Backend Test Page</h1>
+        <p>Test all APIs and WebSocket connections</p>
+    </div>
+
+    <!-- REST API Tests -->
+    <div class="section">
+        <h2>📡 REST API Tests</h2>
+        <button onclick="testHealth()">Health Check</button>
+        <button onclick="getAllOrders()">Get All Orders</button>
+        <button onclick="getAllDrivers()">Get All Drivers</button>
+        <button onclick="getAllVehicles()">Get All Vehicles</button>
+        <button onclick="createOrder()">Create Test Order</button>
+        <div id="apiResponse" class="response"></div>
+    </div>
+
+    <!-- WebSocket Tests -->
+    <div class="section">
+        <h2>🔌 WebSocket Tests</h2>
+        
+        <h3>Driver Connection <span id="driverStatus" class="status disconnected">Disconnected</span></h3>
+        <button onclick="connectDriver()">Connect as Driver</button>
+        <button onclick="disconnectDriver()">Disconnect</button>
+        <button onclick="sendLocation()">Send Location Update</button>
+        
+        <h3>Admin Connection <span id="adminStatus" class="status disconnected">Disconnected</span></h3>
+        <button onclick="connectAdmin()">Connect as Admin</button>
+        <button onclick="disconnectAdmin()">Disconnect</button>
+        <button onclick="requestDrivers()">Request All Drivers</button>
+        
+        <h3>WebSocket Logs</h3>
+        <div id="socketLogs" class="log"></div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5001';
+        let driverSocket = null;
+        let adminSocket = null;
+
+        // Helper functions
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('socketLogs');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.textContent = `[${time}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function displayResponse(data) {
+            document.getElementById('apiResponse').textContent = JSON.stringify(data, null, 2);
+        }
+
+        // REST API Functions
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_URL}/health`);
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+
+        async function getAllOrders() {
+            try {
+                const response = await fetch(`${API_URL}/api/orders`);
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+
+        async function getAllDrivers() {
+            try {
+                const response = await fetch(`${API_URL}/api/drivers`);
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+
+        async function getAllVehicles() {
+            try {
+                const response = await fetch(`${API_URL}/api/vehicles`);
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+
+        async function createOrder() {
+            try {
+                const order = {
+                    customer_id: 4,
+                    pickup_address: "MG Road, Bangalore",
+                    pickup_lat: 12.9759,
+                    pickup_lng: 77.6061,
+                    delivery_address: "Whitefield, Bangalore",
+                    delivery_lat: 12.9698,
+                    delivery_lng: 77.7500,
+                    weight_kg: 15.5,
+                    price: 250
+                };
+                
+                const response = await fetch(`${API_URL}/api/orders`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(order)
+                });
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+
+        // WebSocket Functions - Driver
+        function connectDriver() {
+            if (driverSocket && driverSocket.connected) {
+                log('Driver already connected!');
+                return;
+            }
+
+            driverSocket = io(`${API_URL}/driver`);
+
+            driverSocket.on('connect', () => {
+                log('✅ Driver connected!');
+                document.getElementById('driverStatus').textContent = 'Connected';
+                document.getElementById('driverStatus').className = 'status connected';
+                
+                // Authenticate
+                driverSocket.emit('driver:authenticate', { driverId: 2 });
+                log('📤 Sent authentication');
+            });
+
+            driverSocket.on('disconnect', () => {
+                log('❌ Driver disconnected');
+                document.getElementById('driverStatus').textContent = 'Disconnected';
+                document.getElementById('driverStatus').className = 'status disconnected';
+            });
+
+            driverSocket.on('location:update:success', (data) => {
+                log(`✅ Location update successful: ${data.timestamp}`);
+            });
+
+            driverSocket.on('error', (error) => {
+                log(`❌ Error: ${error.message}`);
+            });
+        }
+
+        function disconnectDriver() {
+            if (driverSocket) {
+                driverSocket.disconnect();
+                driverSocket = null;
+            }
+        }
+
+        function sendLocation() {
+            if (!driverSocket || !driverSocket.connected) {
+                log('⚠️ Driver not connected!');
+                return;
+            }
+
+            const locationData = {
+                driverId: 2,
+                latitude: 12.9716 + (Math.random() - 0.5) * 0.01,
+                longitude: 77.5946 + (Math.random() - 0.5) * 0.01,
+                speed: Math.floor(Math.random() * 60) + 20,
+                heading: Math.floor(Math.random() * 360),
+                orderId: 1
+            };
+
+            driverSocket.emit('location:update', locationData);
+            log(`📍 Sent location: ${locationData.latitude.toFixed(4)}, ${locationData.longitude.toFixed(4)}`);
+        }
+
+        // WebSocket Functions - Admin
+        function connectAdmin() {
+            if (adminSocket && adminSocket.connected) {
+                log('Admin already connected!');
+                return;
+            }
+
+            adminSocket = io(`${API_URL}/admin`);
+
+            adminSocket.on('connect', () => {
+                log('✅ Admin connected!');
+                document.getElementById('adminStatus').textContent = 'Connected';
+                document.getElementById('adminStatus').className = 'status connected';
+            });
+
+            adminSocket.on('disconnect', () => {
+                log('❌ Admin disconnected');
+                document.getElementById('adminStatus').textContent = 'Disconnected';
+                document.getElementById('adminStatus').className = 'status disconnected';
+            });
+
+            adminSocket.on('drivers:data', (data) => {
+                log(`📊 Received ${data.length} drivers`);
+                displayResponse(data);
+            });
+
+            adminSocket.on('driver:location:updated', (data) => {
+                log(`📍 Driver ${data.driverId} location updated: ${data.lat}, ${data.lng}`);
+            });
+        }
+
+        function disconnectAdmin() {
+            if (adminSocket) {
+                adminSocket.disconnect();
+                adminSocket = null;
+            }
+        }
+
+        function requestDrivers() {
+            if (!adminSocket || !adminSocket.connected) {
+                log('⚠️ Admin not connected!');
+                return;
+            }
+
+            adminSocket.emit('request:all:drivers');
+            log('📤 Requested all drivers');
+        }
+
+        // Auto-test on load
+        window.onload = () => {
+            log('🚀 Fleet Tracker Test Page Loaded');
+            log('📡 Click buttons to test APIs and WebSockets');
+            testHealth();
+        };
+    </script>
+</body>
+</html>

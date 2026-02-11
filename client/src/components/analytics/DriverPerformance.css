@@ -1,0 +1,61 @@
+/* Driver Performance Styles */
+
+.driver-performance {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.top-performers h3 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem 0;
+  color: #333;
+}
+
+.performer-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  transition: transform 0.2s;
+}
+
+.performer-item:hover {
+  transform: translateX(5px);
+  background: #f0f0f0;
+}
+
+.performer-rank {
+  width: 35px;
+  height: 35px;
+  background: #667eea;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.performer-info {
+  flex: 1;
+}
+
+.performer-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.performer-stats {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.performer-badge {
+  font-size: 1.8rem;
+}

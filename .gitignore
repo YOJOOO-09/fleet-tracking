@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment
+.env
+*.env
+client/.env
+server/.env
+
+# Logs and runtime
+*.log
+logs/
+server/simulator.log
+
+# Build output
+client/build/
+dist/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Misc
+*.pid
+*.seed

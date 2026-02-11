@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Maps API Test</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            height: 500px;
+            width: 100%;
+        }
+        .info {
+            padding: 20px;
+            background: #f0f0f0;
+            text-align: center;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <h1>🗺️ Google Maps API Test</h1>
+        <p id="status">Loading Google Maps...</p>
+    </div>
+    <div id="map"></div>
+
+    <script>
+        const API_KEY = 'AIzaSyDZiOteaDFSA0We_90MWBANLnkI4nGNtDg';
+        
+        function initMap() {
+            const statusEl = document.getElementById('status');
+            
+            try {
+                // Create map centered on Bangalore
+                const map = new google.maps.Map(document.getElementById('map'), {
+                    center: { lat: 12.9716, lng: 77.5946 },
+                    zoom: 13,
+                    mapTypeControl: true,
+                });
+
+                // Add a marker
+                const marker = new google.maps.Marker({
+                    position: { lat: 12.9716, lng: 77.5946 },
+                    map: map,
+                    title: 'Bangalore, India',
+                    animation: google.maps.Animation.DROP,
+                });
+
+                // Add info window
+                const infoWindow = new google.maps.InfoWindow({
+                    content: '<div style="padding: 10px;"><h3>✅ Google Maps Working!</h3><p>Your API key is valid and maps are loading correctly.</p></div>'
+                });
+
+                marker.addListener('click', () => {
+                    infoWindow.open(map, marker);
+                });
+
+                // Show success message
+                statusEl.innerHTML = '<span class="success">✅ Success! Google Maps loaded correctly. Click the marker for details.</span>';
+                
+            } catch (error) {
+                statusEl.innerHTML = '<span class="error">❌ Error: ' + error.message + '</span>';
+                console.error('Map initialization error:', error);
+            }
+        }
+
+        function handleMapError() {
+            const statusEl = document.getElementById('status');
+            statusEl.innerHTML = '<span class="error">❌ Error: Failed to load Google Maps API. Check your API key and internet connection.</span>';
+        }
+
+        // Load Google Maps script
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&callback=initMap`;
+        script.async = true;
+        script.defer = true;
+        script.onerror = handleMapError;
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

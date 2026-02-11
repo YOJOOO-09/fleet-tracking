@@ -1,0 +1,146 @@
+.booking-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #dbeafe 45%, #ecfeff 100%);
+  padding: 40px 16px;
+}
+
+.booking-shell {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.booking-intro {
+  margin-bottom: 24px;
+}
+
+.booking-intro h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  color: #102a43;
+}
+
+.booking-intro p {
+  margin: 0;
+  color: #486581;
+}
+
+.booking-form,
+.booking-success {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(16, 42, 67, 0.12);
+  padding: 24px;
+}
+
+.booking-form {
+  display: grid;
+  gap: 16px;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 8px;
+  color: #243b53;
+  font-weight: 600;
+}
+
+.booking-form input,
+.booking-form textarea {
+  border: 1px solid #cbd2d9;
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 15px;
+}
+
+.booking-form textarea {
+  min-height: 78px;
+  resize: vertical;
+}
+
+.booking-form button {
+  border: none;
+  border-radius: 12px;
+  background: #0b6e4f;
+  color: white;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.booking-error {
+  margin: 0;
+  color: #b42318;
+  font-weight: 600;
+}
+
+.booking-success h2 {
+  margin: 0 0 8px 0;
+  color: #102a43;
+}
+
+.booking-success p {
+  margin-top: 0;
+  color: #486581;
+}
+
+.booking-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 20px;
+}
+
+.booking-metrics > div {
+  background: #f0f9ff;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.booking-metrics span {
+  display: block;
+  color: #627d98;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.booking-metrics strong {
+  color: #102a43;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary-link,
+.secondary-btn {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-link {
+  background: #0b6e4f;
+  color: white;
+}
+
+.secondary-btn {
+  border: 1px solid #cbd2d9;
+  background: white;
+  color: #102a43;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .booking-metrics {
+    grid-template-columns: 1fr;
+  }
+}

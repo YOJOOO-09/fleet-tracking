@@ -1,0 +1,127 @@
+.public-home {
+  min-height: 100vh;
+  padding: 40px 16px 60px;
+  background:
+    radial-gradient(1200px 500px at 0% -10%, #d4f5e9 0%, transparent 60%),
+    radial-gradient(1000px 400px at 100% 0%, #dbeafe 0%, transparent 60%),
+    #f8fafc;
+}
+
+.hero {
+  max-width: 920px;
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  color: #0f172a;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  color: #334155;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.hero-primary,
+.hero-secondary {
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hero-primary {
+  background: #0b6e4f;
+  color: #fff;
+}
+
+.hero-secondary {
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  background: #fff;
+}
+
+.track-card {
+  max-width: 760px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.1);
+  padding: 20px;
+}
+
+.track-card h2 {
+  margin-top: 0;
+}
+
+.track-card form {
+  display: flex;
+  gap: 10px;
+}
+
+.track-card input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+
+.track-card button {
+  border: none;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+}
+
+.track-error {
+  margin: 10px 0 0;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.flow-grid {
+  max-width: 980px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flow-grid article {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.flow-grid h3 {
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+
+.flow-grid p {
+  margin: 0;
+  color: #475569;
+}
+
+@media (max-width: 760px) {
+  .track-card form {
+    flex-direction: column;
+  }
+
+  .flow-grid {
+    grid-template-columns: 1fr;
+  }
+}

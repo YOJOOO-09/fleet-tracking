@@ -1,0 +1,163 @@
+/* LiveMap Component Styles */
+
+.live-map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Map takes full container */
+.map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Custom vehicle icon styles */
+.custom-vehicle-icon {
+  background: transparent;
+  border: none;
+}
+
+/* Driver popup styles */
+.driver-popup {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-width: 200px;
+}
+
+.driver-popup h3 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: #1f2937;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+.driver-info {
+  margin: 10px 0;
+}
+
+.driver-info p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.driver-info strong {
+  color: #111827;
+  font-weight: 600;
+}
+
+.view-details-btn {
+  width: 100%;
+  padding: 8px;
+  margin-top: 10px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.view-details-btn:hover {
+  background: #2563eb;
+}
+
+/* Map overlay (stats in corner) */
+.map-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 150px;
+}
+
+/* Map controls (for map type toggle) */
+.map-controls {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.map-type-btn {
+  background: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-type-btn:hover {
+  background: #f3f4f6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.map-type-btn:active {
+  transform: translateY(0);
+}
+
+.overlay-stat {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.overlay-stat:last-child {
+  margin-bottom: 0;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+/* Leaflet popup custom styles */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  padding: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .map-overlay {
+    top: 10px;
+    right: 10px;
+    padding: 10px;
+    min-width: 120px;
+  }
+  
+  .stat-value {
+    font-size: 16px;
+  }
+}

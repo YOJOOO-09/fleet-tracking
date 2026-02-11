@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🔧 Fleet Tracker Debug Console</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1e1e1e;
+      color: #00ff00;
+      padding: 20px;
+    }
+    h1 { color: #00ff00; }
+    .log { margin: 5px 0; padding: 5px; background: #2a2a2a; border-left: 3px solid #00ff00; }
+    .error { border-left-color: #ff0000; color: #ff6666; }
+    .success { border-left-color: #00ff00; }
+    .info { border-left-color: #00aaff; color: #66ccff; }
+    button {
+      background: #00ff00;
+      color: #1e1e1e;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #00cc00; }
+    #drivers { margin-top: 20px; }
+    .driver-card {
+      background: #2a2a2a;
+      padding: 10px;
+      margin: 10px 0;
+      border-left: 4px solid #00aaff;
+    }
+  </style>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>🔧 Fleet Tracker WebSocket Debug Console</h1>
+  
+  <div>
+    <button onclick="connectAdmin()">Connect as Admin</button>
+    <button onclick="requestDrivers()">Request All Drivers</button>
+    <button onclick="clearLogs()">Clear Logs</button>
+  </div>
+  
+  <div id="logs"></div>
+  <div id="drivers"></div>
+  
+  <script>
+    let adminSocket = null;
+    
+    function log(message, type = 'info') {
+      const div = document.createElement('div');
+      div.className = `log ${type}`;
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+      document.getElementById('logs').prepend(div);
+    }
+    
+    function clearLogs() {
+      document.getElementById('logs').innerHTML = '';
+      document.getElementById('drivers').innerHTML = '';
+    }
+    
+    function connectAdmin() {
+      if (adminSocket) {
+        log('Already connected!', 'error');
+        return;
+      }
+      
+      log('Connecting to /admin namespace...', 'info');
+      
+      adminSocket = io('http://localhost:5001/admin', {
+        transports: ['websocket']
+      });
+      
+      adminSocket.on('connect', () => {
+        log(`✅ CONNECTED! Socket ID: ${adminSocket.id}`, 'success');
+      });
+      
+      adminSocket.on('disconnect', () => {
+        log('❌ Disconnected', 'error');
+        adminSocket = null;
+      });
+      
+      adminSocket.on('drivers:data', (drivers) => {
+        log(`📥 Received ${drivers.length} drivers`, 'success');
+        displayDrivers(drivers);
+      });
+      
+      adminSocket.on('driver:location:updated', (data) => {
+        log(`🚗 Driver ${data.driverId} moved to (${data.lat.toFixed(4)}, ${data.lng.toFixed(4)}) @ ${data.speed.toFixed(0)} km/h`, 'success');
+        updateDriverCard(data);
+      });
+      
+      adminSocket.on('error', (error) => {
+        log(`❌ Error: ${error.message}`, 'error');
+      });
+    }
+    
+    function requestDrivers() {
+      if (!adminSocket) {
+        log('Not connected! Click "Connect as Admin" first', 'error');
+        return;
+      }
+      
+      log('📤 Requesting all drivers...', 'info');
+      adminSocket.emit('request:all:drivers');
+    }
+    
+    function displayDrivers(drivers) {
+      const container = document.getElementById('drivers');
+      container.innerHTML = '<h2>📍 Active Drivers:</h2>';
+      
+      drivers.forEach(driver => {
+        const card = document.createElement('div');
+        card.className = 'driver-card';
+        card.id = `driver-${driver.driverId}`;
+        card.innerHTML = `
+          <strong>Driver ${driver.driverId}</strong><br>
+          Location: ${driver.lat.toFixed(4)}, ${driver.lng.toFixed(4)}<br>
+          Speed: ${driver.speed.toFixed(0)} km/h<br>
+          Heading: ${driver.heading}°<br>
+          Last Update: ${new Date(driver.timestamp).toLocaleTimeString()}
+        `;
+        container.appendChild(card);
+      });
+    }
+    
+    function updateDriverCard(data) {
+      const card = document.getElementById(`driver-${data.driverId}`);
+      if (card) {
+        card.innerHTML = `
+          <strong>Driver ${data.driverId}</strong><br>
+          Location: ${data.lat.toFixed(4)}, ${data.lng.toFixed(4)}<br>
+          Speed: ${data.speed.toFixed(0)} km/h<br>
+          Heading: ${data.heading}°<br>
+          Last Update: ${new Date(data.timestamp).toLocaleTimeString()}
+        `;
+        card.style.borderLeftColor = '#00ff00';
+        setTimeout(() => {
+          card.style.borderLeftColor = '#00aaff';
+        }, 500);
+      }
+    }
+    
+    // Auto-connect on load
+    window.onload = () => {
+      log('🚀 Debug console loaded. Click "Connect as Admin" to start', 'info');
+    };
+  </script>
+</body>
+</html>

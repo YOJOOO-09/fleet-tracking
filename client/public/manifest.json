@@ -1,0 +1,68 @@
+{
+  "short_name": "Fleet Tracker",
+  "name": "Fleet Tracker - Real-Time Delivery Management",
+  "description": "Track your deliveries in real-time with live maps, AI predictions, and gamification",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#3b82f6",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "categories": ["business", "productivity", "logistics"],
+  "shortcuts": [
+    {
+      "name": "Track Order",
+      "short_name": "Track",
+      "description": "Track your delivery",
+      "url": "/customer/tracking",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Driver Dashboard",
+      "short_name": "Driver",
+      "description": "View driver dashboard",
+      "url": "/driver",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Admin Panel",
+      "short_name": "Admin",
+      "description": "Manage fleet",
+      "url": "/admin",
+      "icons": [{ "src": "/logo192.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/tracking.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "label": "Real-time tracking"
+    },
+    {
+      "src": "/screenshots/dashboard.png",
+      "sizes": "540x720",
+      "type": "image/png",
+      "label": "Driver dashboard"
+    }
+  ]
+}
